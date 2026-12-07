@@ -45,6 +45,8 @@ class VerifyAgentTokenResult:
     expires_at: int | None = None
     jti: str | None = None
     audience: str | None = None
+    agent_id: str | None = None
+    agent_name: str | None = None
     code: VerifyErrorCode | None = None
     error: str | None = None
 
@@ -291,6 +293,10 @@ class Verifier:
         exp_int = int(exp) if isinstance(exp, (int, float)) else 0
         jti = payload.get("jti")
         jti_str = str(jti) if jti is not None else ""
+        raw_agent_id = payload.get("agent_id")
+        agent_id = raw_agent_id if isinstance(raw_agent_id, str) and raw_agent_id else None
+        raw_agent_name = payload.get("agent_name")
+        agent_name = raw_agent_name if isinstance(raw_agent_name, str) and raw_agent_name else None
 
         return VerifyAgentTokenResult(
             ok=True,
@@ -300,6 +306,8 @@ class Verifier:
             expires_at=exp_int,
             jti=jti_str,
             audience=normalized_aud,
+            agent_id=agent_id,
+            agent_name=agent_name,
         )
 
     async def verify_async(
@@ -510,6 +518,10 @@ class Verifier:
         exp_int = int(exp) if isinstance(exp, (int, float)) else 0
         jti = payload.get("jti")
         jti_str = str(jti) if jti is not None else ""
+        raw_agent_id = payload.get("agent_id")
+        agent_id = raw_agent_id if isinstance(raw_agent_id, str) and raw_agent_id else None
+        raw_agent_name = payload.get("agent_name")
+        agent_name = raw_agent_name if isinstance(raw_agent_name, str) and raw_agent_name else None
 
         return VerifyAgentTokenResult(
             ok=True,
@@ -519,6 +531,8 @@ class Verifier:
             expires_at=exp_int,
             jti=jti_str,
             audience=normalized_aud,
+            agent_id=agent_id,
+            agent_name=agent_name,
         )
 
 

@@ -42,6 +42,8 @@ class AccountOutcome(Generic[TUser]):
     email: str | None = None
     user: TUser | None = None
     created: bool = False
+    agent_id: str | None = None
+    agent_name: str | None = None
     code: AccountErrorCode | None = None
     error: str | None = None
 
@@ -108,6 +110,8 @@ def verify_agent_account(
         email=verified_email,
         user=user,
         created=False,
+        agent_id=verify_result.agent_id,
+        agent_name=verify_result.agent_name,
     )
 
 
@@ -170,6 +174,8 @@ async def verify_agent_account_async(
         email=verified_email,
         user=user,
         created=False,
+        agent_id=verify_result.agent_id,
+        agent_name=verify_result.agent_name,
     )
 
 
@@ -224,6 +230,8 @@ def create_agent_account(
             email=verified_email,
             user=user,
             created=False,
+            agent_id=verify_result.agent_id,
+            agent_name=verify_result.agent_name,
         )
 
     try:
@@ -240,6 +248,8 @@ def create_agent_account(
         email=verified_email,
         user=new_user,
         created=True,
+        agent_id=verify_result.agent_id,
+        agent_name=verify_result.agent_name,
     )
 
 
@@ -297,6 +307,8 @@ async def create_agent_account_async(
             email=verified_email,
             user=user,
             created=False,
+            agent_id=verify_result.agent_id,
+            agent_name=verify_result.agent_name,
         )
 
     try:
@@ -317,4 +329,6 @@ async def create_agent_account_async(
         email=verified_email,
         user=new_user,
         created=True,
+        agent_id=verify_result.agent_id,
+        agent_name=verify_result.agent_name,
     )

@@ -72,3 +72,29 @@ outcome = create_agent_account(
     creator=create_user_for_agent,
 )
 ```
+
+## Offline documentation
+
+The installed SDK includes AgentOnboard guides, protocol, and examples for both
+SDKs. Locate the index using the Python environment where you installed the SDK:
+
+```bash
+python -c "from importlib.resources import files; print(files('agentonboard').joinpath('docs/index.md'))"
+```
+
+Read the index and your framework guide before integrating. To read it directly:
+
+```python
+from importlib.resources import files
+
+print(files("agentonboard").joinpath("docs/index.md").read_text(encoding="utf-8"))
+```
+
+`docs/manifest.json` records the associated core release, deployment evidence,
+provenance limitations, and file hashes. The core release version is independent
+of the SDK version. Bundled pages work offline; some service links and links
+inside examples remain online-only. Package builds do not fetch documentation.
+
+Maintainers: run `pnpm docs:sync --tag vX.Y.Z` in the sibling core repository,
+review compatibility and generated changes, then run `uv run python scripts/test_docs.py`.
+Do not edit generated pages by hand. See the core repo's `docs/agents/sdk-docs.md`.

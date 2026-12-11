@@ -68,6 +68,8 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+# Generated exports must retain source code blocks byte-for-byte.
+extend-exclude = ["src/agentonboard/docs"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
